@@ -246,3 +246,4 @@ a.badge:hover { transform: translateY(-1px); border-color: #ff9900; }
 .cert-badge { flex: none; width: 56px; height: 56px; border-radius: 10px; background: #fff; padding: 4px; object-fit: contain; }
 .b-img { width: 26px; height: 26px; object-fit: contain; }
 .cert-badge.clear { background: transparent; padding: 0; width: 76px; height: 76px; border-radius: 0; }
+.b-img.itil { background: #fff; border-radius: 50%; padding: 1px; }
