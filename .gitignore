@@ -8,5 +8,4 @@ crash.log
 # Never commit credentials
 *.csv
 .env
-assistant/infra/build/
 __pycache__/
