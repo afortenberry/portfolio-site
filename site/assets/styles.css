@@ -243,3 +243,4 @@ a.badge:hover { transform: translateY(-1px); border-color: #ff9900; }
 .verify { color: var(--accent); font-size: 12px; }
 .cert-link { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--accent); }
 .cert-link:hover { text-decoration: underline; }
+.cert-badge { flex: none; width: 56px; height: 56px; border-radius: 10px; background: #fff; padding: 4px; object-fit: contain; }
