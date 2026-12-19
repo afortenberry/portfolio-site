@@ -1,0 +1,10 @@
+# Terraform working files and state (state can contain sensitive values)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Never commit credentials
+*.csv
+.env

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alvin Fortenberry | Technical Account Manager &amp; AWS Solutions Architect</title>
+  <meta name="description" content="Alvin Fortenberry: Technical Account Manager and AWS Certified Solutions Architect building cloud, AI and automation projects on AWS.">
+  <meta property="og:title" content="Alvin Fortenberry | TAM &amp; AWS Solutions Architect">
+  <meta property="og:description" content="Cloud, conversational AI and automation projects, built on AWS with Terraform.">
+  <meta property="og:image" content="https://alvinfortenberry.com/assets/headshot.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><span class="prompt">&gt;_</span> alvinfortenberry<span class="accent">.com</span></a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="kicker"><span class="dot"></span> Open to TAM roles in cloud &amp; software</p>
+        <h1>Alvin Fortenberry<span class="accent">.</span></h1>
+        <p class="role">Technical Account Manager &amp; AWS Solutions Architect</p>
+        <p class="lead">I help enterprise customers succeed with cloud and conversational AI, and I build what I talk about. Everything on this site runs on AWS and is defined in Terraform.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">View projects <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/alvin-fortenberry-22594b44/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/afortenberry" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <img src="/assets/headshot.jpg" alt="Headshot of Alvin Fortenberry" width="640" height="736">
+        <figcaption><span>FIG. 01</span><span>ATLANTA, GA</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- STATS -->
+    <section class="wrap stats">
+      <div><strong>10+</strong><span>years in cloud &amp; infrastructure</span></div>
+      <div><strong>98%</strong><span>client satisfaction</span></div>
+      <div><strong>200+</strong><span>EC2 instances migrated</span></div>
+      <div><strong>AWS SAA</strong><span>Security+ · ITIL</span></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="work" class="wrap section">
+      <p class="label">01 / Projects</p>
+      <h2>Selected work</h2>
+
+      <div class="cards">
+        <article class="card">
+          <div class="preview">
+            <div class="window">
+              <div class="bar"><span>architecture</span><i></i></div>
+              <div class="arch">
+                <span>Route 53</span><b>→</b><span>CloudFront</span><b>→</b><span>S3</span>
+              </div>
+              <div class="arch sub"><span>GitHub Actions</span><b>⇢</b><span>IAM · OIDC</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <p class="label small">01 / Cloud · IaC <em class="live">Live</em></p>
+              <a class="arrow" href="https://github.com/afortenberry/portfolio-site" target="_blank" rel="noopener" aria-label="View code">↗</a>
+            </div>
+            <h3>This website</h3>
+            <p>A private S3 bucket behind CloudFront with HTTPS and Route 53 DNS, all 17 resources in Terraform. Pushes deploy automatically through GitHub Actions with short-lived OIDC credentials, so no AWS keys are stored anywhere.</p>
+            <ul class="chips"><li>S3</li><li>CloudFront</li><li>Route 53</li><li>Terraform</li><li>GitHub Actions</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="preview green">
+            <div class="window">
+              <div class="bar"><span>rekognition — labels</span><i></i></div>
+              <pre><span class="m">&gt;</span> upload mower-21in.jpg
+<span class="ok">✓</span> Lawn Mower   <span class="m">98.7%</span>
+<span class="ok">✓</span> Tool         <span class="m">96.2%</span>
+<span class="ok">✓</span> Saved to DynamoDB</pre>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <p class="label small">02 / AI · Serverless <em class="soon">Building</em></p>
+            </div>
+            <h3>Listing photo auto-tagger</h3>
+            <p>Drop a product photo into S3 and get searchable labels automatically, for tagging resale inventory. S3 events trigger Lambda, which calls Rekognition and stores results in DynamoDB.</p>
+            <ul class="chips"><li>Rekognition</li><li>Lambda</li><li>DynamoDB</li><li>Terraform</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="preview amber">
+            <div class="window">
+              <div class="bar"><span>maintenance bot</span><i></i></div>
+              <div class="chat">
+                <p class="you">My kitchen sink is leaking</p>
+                <p class="bot">Sorry about that. What's your unit number?</p>
+                <p class="you">4B</p>
+                <p class="bot">Ticket #1042 created ✓</p>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <p class="label small">03 / Conversational AI <em class="soon">Building</em></p>
+            </div>
+            <h3>Maintenance request chatbot</h3>
+            <p>A bot that takes resident maintenance requests, validates the details and opens a ticket. It's a small-scale version of the conversational AI I implement for enterprise customers.</p>
+            <ul class="chips"><li>Amazon Lex</li><li>Lambda</li><li>DynamoDB</li><li>Polly</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="preview blue">
+            <div class="window">
+              <div class="bar"><span>cost-check — zsh</span><i></i></div>
+              <pre><span class="m">&gt;</span> cost-check --account prod
+<span class="warn">!</span> 3 unattached EBS volumes
+<span class="warn">!</span> 2 idle Elastic IPs
+<span class="ok">✓</span> Est. savings <span class="m">$41/mo</span></pre>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <p class="label small">04 / FinOps · Automation <em class="soon">Building</em></p>
+            </div>
+            <h3>AWS cost &amp; health checker</h3>
+            <p>Scans an AWS account for waste and risk (unattached volumes, idle IPs, old snapshots, public buckets, untagged resources) and produces a report. It automates the assessments I used to run by hand for clients.</p>
+            <ul class="chips"><li>Python</li><li>boto3</li><li>IAM read-only</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="wrap section split">
+      <div>
+        <p class="label">02 / Résumé</p>
+        <h2>Experience</h2>
+        <p class="muted">A decade across AWS managed services, cloud migrations, infrastructure as code and, most recently, conversational AI for enterprise customers.</p>
+        <p class="label small spaced">Certifications</p>
+        <ul class="chips"><li>AWS Solutions Architect – Associate</li><li>CompTIA Security+</li><li>ITIL v3</li></ul>
+        <p class="label small spaced">Toolkit</p>
+        <ul class="chips"><li>AWS</li><li>Terraform</li><li>Python</li><li>PowerShell</li><li>IAM</li><li>CloudWatch</li><li>AWS MGN</li><li>ServiceNow</li><li>Jira</li></ul>
+      </div>
+
+      <div class="history">
+        <h3 class="history-title">Work history</h3>
+        <div class="job">
+          <div class="job-head"><h4>Technical Account Manager · Enterprise SaaS (PropTech)</h4><span>2024 — Present</span></div>
+          <p>Lead end-to-end implementations of a conversational AI platform for enterprise property management clients, enabling 24/7 self-service across voice, chat, text and email. 98%+ CSAT across ~100 cases a month.</p>
+        </div>
+        <div class="job">
+          <div class="job-head"><h4>Founder &amp; Operations Lead · G-Code Mobile Gaming</h4><span>2023 — 2024</span></div>
+          <p>Grew a mobile entertainment business from one to three revenue-generating units and built an automated booking platform with marketing analytics.</p>
+        </div>
+        <div class="job">
+          <div class="job-head"><h4>Associate Consultant · iVision</h4><span>2018 — 2023</span></div>
+          <p>Trusted advisor for enterprise AWS customers (97% CSAT). Ran cost and health assessments, migrated 200+ EC2 instances with AWS MGN, built least-privilege IAM in Terraform for a Fortune 500 company, and automated AD cleanup with PowerShell.</p>
+        </div>
+        <div class="job">
+          <div class="job-head"><h4>Engineer I, Managed Services · iVision</h4><span>2017 — 2018</span></div>
+          <p>Implemented CloudWatch monitoring and alerting across production AWS environments, rolled out CloudCheckr for cost and compliance visibility, and delivered Tier 2 support across AWS, Windows Server, VMware, networking and storage.</p>
+        </div>
+        <div class="job">
+          <div class="job-head"><h4>Analyst III · iVision</h4><span>2016 — 2017</span></div>
+          <p>Provisioned and administered EC2, EBS snapshots and IAM across managed customer environments, and supported VMware, NetApp, Cisco and Windows infrastructure with ITIL-aligned change management.</p>
+        </div>
+        <div class="job">
+          <div class="job-head"><h4>Network Support Technician · Wandering WiFi</h4><span>2014 — 2016</span></div>
+          <p>Coordinated a 500+ location Cisco Meraki rollout and pushed updates to 37,000+ devices through MDM.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap section contact">
+      <p class="label">03 / Contact</p>
+      <h2>Let's talk<span class="accent">.</span></h2>
+      <p class="muted">Open to Technical Account Manager roles in cloud and enterprise software.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/alvin-fortenberry-22594b44/" target="_blank" rel="noopener">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/afortenberry" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Alvin Fortenberry</span>
+    <span class="mono">S3 · CloudFront · Route 53 · Terraform · GitHub Actions</span>
+  </footer>
+</body>
+</html>
