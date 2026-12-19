@@ -238,3 +238,8 @@ footer {
 .cert p { margin: 0; font-size: 13px; color: var(--muted); }
 .cert .cert-desc { margin-top: 8px; }
 @media (max-width: 860px) { .certs { grid-template-columns: 1fr; } }
+a.badge { transition: border-color .15s, transform .15s; }
+a.badge:hover { transform: translateY(-1px); border-color: #ff9900; }
+.verify { color: var(--accent); font-size: 12px; }
+.cert-link { display: inline-block; margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.cert-link:hover { text-decoration: underline; }
