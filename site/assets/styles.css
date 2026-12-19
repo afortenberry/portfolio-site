@@ -207,3 +207,34 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* CERT BADGES (hero) */
+.badges { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 13px; color: var(--text); background: var(--bg-2);
+}
+.badge.aws { border-color: rgba(255, 153, 0, .45); }
+.b-icon {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  padding: 3px 7px; border-radius: 999px; background: #2a2c31; color: var(--text);
+}
+.badge.aws .b-icon { background: #ff9900; color: #111; }
+
+/* CERTIFICATIONS SECTION */
+.certs { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+.cert {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+}
+.cert.featured { border-color: rgba(255, 153, 0, .45); background: linear-gradient(160deg, rgba(255,153,0,.08), var(--panel) 60%); }
+.cert-logo {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px;
+  font-family: var(--mono); font-size: 12px; font-weight: 700; background: #2a2c31;
+}
+.cert.featured .cert-logo { background: #ff9900; color: #111; }
+.cert h3 { margin: 0 0 2px; font-size: 16px; letter-spacing: -0.01em; }
+.cert p { margin: 0; font-size: 13px; color: var(--muted); }
+.cert .cert-desc { margin-top: 8px; }
+@media (max-width: 860px) { .certs { grid-template-columns: 1fr; } }
