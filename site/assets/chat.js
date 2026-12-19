@@ -43,6 +43,7 @@
 
     function open() {
       document.querySelectorAll(".chat-widget.open").forEach((w) => w !== root && w.dispatchEvent(new Event("chat:close")));
+      hideTeaser(true);
       panel.hidden = false;
       root.classList.add("open");
       if (!greeted) {
@@ -54,6 +55,38 @@
     function close() {
       panel.hidden = true;
       root.classList.remove("open");
+    }
+
+    // Teaser bubble: a small prompt beside the button (not the full chat), once per visit.
+    let teaser = null;
+    function hideTeaser(remember) {
+      if (teaser) { teaser.remove(); teaser = null; }
+      if (remember) { try { sessionStorage.setItem("teaserSeen", "1"); } catch (_) {} }
+    }
+    if (mode === "ask" && toggle) {
+      let seen = false;
+      try { seen = sessionStorage.getItem("teaserSeen") === "1"; } catch (_) {}
+      if (!seen) {
+        setTimeout(() => {
+          if (root.classList.contains("open") || document.querySelector(".chat-widget.open")) return;
+          teaser = document.createElement("div");
+          teaser.className = "chat-teaser";
+          teaser.setAttribute("role", "status");
+          const msg = document.createElement("button");
+          msg.type = "button";
+          msg.className = "chat-teaser-msg";
+          msg.textContent = "👋 Hi! Can I answer any questions about Alvin for you?";
+          msg.addEventListener("click", () => { hideTeaser(true); open(); });
+          const x = document.createElement("button");
+          x.type = "button";
+          x.className = "chat-teaser-close";
+          x.setAttribute("aria-label", "Dismiss");
+          x.textContent = "✕";
+          x.addEventListener("click", () => hideTeaser(true));
+          teaser.append(msg, x);
+          root.appendChild(teaser);
+        }, 3000);
+      }
     }
 
     root.addEventListener("chat:close", close);

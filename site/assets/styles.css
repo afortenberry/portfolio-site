@@ -302,3 +302,33 @@ body:not(.chat-ready-ask) .try-live[data-open-chat="ask"] { display: none; }
   border-radius: 999px; padding: 5px 10px; font: 12px var(--sans); cursor: pointer;
 }
 .suggest button:hover { color: var(--text); border-color: #3a3d42; }
+
+/* Teaser bubble above the Ask button */
+.chat-teaser {
+  position: fixed; right: 20px; bottom: 78px; z-index: 30;
+  display: flex; align-items: flex-start; gap: 4px;
+  max-width: min(280px, calc(100vw - 40px));
+  background: var(--panel); border: 1px solid #2c2f34; border-radius: 14px 14px 4px 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  animation: teaser-in .35s ease-out;
+}
+.chat-teaser-msg {
+  flex: 1; text-align: left; padding: 12px 4px 12px 14px; border: 0; background: none;
+  color: var(--text); font: 14px/1.4 var(--sans); cursor: pointer;
+}
+.chat-teaser-close {
+  padding: 8px 10px; border: 0; background: none; color: var(--muted); font-size: 13px; cursor: pointer;
+}
+body:has(.chat-widget.open) .chat-teaser { display: none; }
+@keyframes teaser-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .chat-teaser { animation: none; } }
+@media (max-width: 520px) { .chat-teaser { right: 16px; bottom: 74px; } .chat-teaser-msg { font-size: 13.5px; } }
+@media (max-width: 420px) {
+  .brand { font-size: 13px; }
+  .nav nav a { margin-left: 8px; font-size: 12.5px; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 12px; }
+  .nav nav a { margin-left: 8px; font-size: 12px; }
+  .nav nav { overflow-x: auto; min-width: 0; }
+}
