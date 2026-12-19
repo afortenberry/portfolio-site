@@ -3,6 +3,7 @@
 ## Summary
 - Technical Account Manager and AWS Certified Solutions Architect – Associate based in Atlanta, GA.
 - 10+ years across enterprise SaaS, cloud consulting, AWS managed services, infrastructure engineering and customer-facing technical support.
+- Technical Account Manager since Nov 2024; before that, 7 years in AWS managed services and cloud consulting at iVision (2016–2023).
 - Open to Technical Account Manager roles in cloud and enterprise software.
 - Known for being a trusted technical advisor: 98%+ client satisfaction in his current role and 97% at iVision.
 - Combines hands-on AWS, Terraform, PowerShell, Python and security skills with stakeholder management and customer success.

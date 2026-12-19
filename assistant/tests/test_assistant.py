@@ -49,6 +49,11 @@ class AssistantTests(unittest.TestCase):
         self.assertIsNone(PHONE.search(assistant.KNOWLEDGE))
         self.assertNotIn("@", assistant.KNOWLEDGE.replace("linkedin.com/in", ""))
 
+    def test_strips_fallback_tacked_onto_real_answer(self):
+        assistant.bedrock.converse.return_value = bedrock_reply("He is a TAM. " + assistant.FALLBACK)
+        out = json.loads(ask({"text": "Is he a TAM?"})["body"])
+        self.assertEqual(out["answer"], "He is a TAM.")
+
     def test_rejects_empty_and_long(self):
         self.assertEqual(ask({"text": ""})["statusCode"], 400)
         self.assertEqual(ask({"text": "x" * 401})["statusCode"], 400)
