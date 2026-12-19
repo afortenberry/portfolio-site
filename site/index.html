@@ -128,6 +128,7 @@
             <h3>Maintenance request chatbot</h3>
             <p>A bot that takes resident maintenance requests, validates the details and opens a ticket. It's a small-scale version of the conversational AI I implement for enterprise customers.</p>
             <ul class="chips"><li>Amazon Lex V2</li><li>Lambda</li><li>DynamoDB</li><li>Terraform</li></ul>
+            <a class="btn primary try-live" href="#" data-open-chat>Try it live <span aria-hidden="true">💬</span></a>
           </div>
         </article>
 
@@ -238,6 +239,23 @@
       </div>
     </section>
   </main>
+
+  <div id="chatbot" data-api="">
+    <section class="chat-panel" hidden aria-label="Maintenance chatbot demo">
+      <header>
+        <div><strong>Maintenance assistant</strong><span>Amazon Lex V2 · live demo</span></div>
+        <button class="chat-close" type="button" aria-label="Close chat">✕</button>
+      </header>
+      <div class="chat-log" aria-live="polite"></div>
+      <form autocomplete="off">
+        <input type="text" maxlength="200" placeholder="e.g. my sink is leaking" aria-label="Message">
+        <button type="submit">Send</button>
+      </form>
+      <p class="chat-note">Demo only. Tickets auto-delete after 7 days. Please don't enter personal info.</p>
+    </section>
+    <button class="chat-toggle" type="button" aria-label="Open chatbot demo">💬 <span>Try my chatbot</span></button>
+  </div>
+  <script src="/assets/chat.js" defer></script>
 
   <footer class="wrap">
     <span>© 2026 Alvin Fortenberry</span>
