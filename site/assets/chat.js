@@ -1,79 +1,110 @@
-// Chat widget for the maintenance request chatbot (Amazon Lex V2).
-// Talks to a public API Gateway endpoint; no AWS credentials in the browser.
+// Chat widgets for alvinfortenberry.com. No AWS credentials in the browser:
+// each widget calls a public, throttled API Gateway endpoint.
+//   data-mode="ask" -> "Ask about Alvin" (Amazon Bedrock), POST {text, history}
+//   data-mode="lex" -> maintenance chatbot demo (Amazon Lex V2), POST {sessionId, text}
 (function () {
-  const root = document.getElementById("chatbot");
-  if (!root) return;
-  const API_URL = root.dataset.api;
-  if (!API_URL) return;
-  document.body.classList.add("chat-ready");
+  const LINK_RE = /(https?:\/\/[^\s)]+)/g;
 
-  const panel = root.querySelector(".chat-panel");
-  const log = root.querySelector(".chat-log");
-  const form = root.querySelector("form");
-  const input = form.querySelector("input");
-  const sendBtn = form.querySelector("button");
-  const sessionId = "web-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
-  let greeted = false;
+  function setup(root) {
+    const API_URL = root.dataset.api;
+    if (!API_URL) return;
+    const mode = root.dataset.mode;
+    const panel = root.querySelector(".chat-panel");
+    const log = root.querySelector(".chat-log");
+    const form = root.querySelector("form");
+    const input = form.querySelector("input");
+    const sendBtn = form.querySelector("button");
+    const toggle = root.querySelector(".chat-toggle");
+    const sessionId = "web-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+    const history = [];
+    let greeted = false;
 
-  function add(text, who) {
-    const p = document.createElement("p");
-    p.className = "msg " + who;
-    p.textContent = text;
-    log.appendChild(p);
-    log.scrollTop = log.scrollHeight;
-    return p;
-  }
+    root.classList.add("ready");
+    document.body.classList.add("chat-ready-" + mode);
 
-  function open() {
-    panel.hidden = false;
-    root.classList.add("open");
-    if (!greeted) {
-      add("Hi! I'm a demo maintenance assistant built on Amazon Lex. Try: \"my kitchen sink is leaking\" or \"check ticket 1001\".", "bot");
-      greeted = true;
-    }
-    input.focus();
-  }
-
-  function close() {
-    panel.hidden = true;
-    root.classList.remove("open");
-  }
-
-  document.querySelectorAll("[data-open-chat]").forEach((el) =>
-    el.addEventListener("click", (e) => { e.preventDefault(); open(); })
-  );
-  root.querySelector(".chat-toggle").addEventListener("click", () => (panel.hidden ? open() : close()));
-  root.querySelector(".chat-close").addEventListener("click", close);
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const text = input.value.trim().slice(0, 200);
-    if (!text) return;
-    add(text, "you");
-    input.value = "";
-    sendBtn.disabled = true;
-    const typing = add("…", "bot typing");
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, text }),
+    function add(text, who) {
+      const p = document.createElement("p");
+      p.className = "msg " + who;
+      // Render URLs as links safely (text nodes + anchor elements, never innerHTML).
+      text.split(LINK_RE).forEach((part, i) => {
+        if (i % 2 === 1) {
+          const a = document.createElement("a");
+          a.href = part; a.textContent = part.includes("linkedin") ? "LinkedIn" : part;
+          a.target = "_blank"; a.rel = "noopener";
+          p.appendChild(a);
+        } else if (part) {
+          p.appendChild(document.createTextNode(part));
+        }
       });
-      typing.remove();
-      if (res.status === 429) {
-        add("Lots of people are chatting right now. Please try again in a few seconds.", "bot");
-      } else if (!res.ok) {
-        add("Sorry, something went wrong. Please try again.", "bot");
-      } else {
-        const data = await res.json();
-        (data.messages && data.messages.length ? data.messages : ["(no response)"]).forEach((m) => add(m, "bot"));
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+      return p;
+    }
+
+    function open() {
+      document.querySelectorAll(".chat-widget.open").forEach((w) => w !== root && w.dispatchEvent(new Event("chat:close")));
+      panel.hidden = false;
+      root.classList.add("open");
+      if (!greeted) {
+        add(root.dataset.greeting, "bot");
+        greeted = true;
       }
-    } catch (err) {
-      typing.remove();
-      add("I couldn't reach the server. Please try again.", "bot");
-    } finally {
-      sendBtn.disabled = false;
       input.focus();
     }
-  });
+    function close() {
+      panel.hidden = true;
+      root.classList.remove("open");
+    }
+
+    root.addEventListener("chat:close", close);
+    document.querySelectorAll(`[data-open-chat="${mode}"]`).forEach((el) =>
+      el.addEventListener("click", (e) => { e.preventDefault(); open(); })
+    );
+    if (toggle) toggle.addEventListener("click", () => (panel.hidden ? open() : close()));
+    root.querySelector(".chat-close").addEventListener("click", close);
+    root.querySelectorAll("[data-suggest]").forEach((b) =>
+      b.addEventListener("click", () => { input.value = b.textContent; form.requestSubmit(); })
+    );
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const max = mode === "ask" ? 400 : 200;
+      const text = input.value.trim().slice(0, max);
+      if (!text) return;
+      add(text, "you");
+      input.value = "";
+      sendBtn.disabled = true;
+      const typing = add("…", "bot typing");
+      const body = mode === "ask" ? { text, history: history.slice(-6) } : { sessionId, text };
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        typing.remove();
+        if (res.status === 429) {
+          add("Lots of people are chatting right now. Please try again in a few seconds.", "bot");
+        } else if (!res.ok) {
+          add("Sorry, something went wrong. Please try again.", "bot");
+        } else {
+          const data = await res.json();
+          if (mode === "ask") {
+            add(data.answer, "bot");
+            history.push({ role: "user", text }, { role: "assistant", text: data.answer });
+          } else {
+            (data.messages && data.messages.length ? data.messages : ["(no response)"]).forEach((m) => add(m, "bot"));
+          }
+        }
+      } catch (err) {
+        typing.remove();
+        add("I couldn't reach the server. Please try again.", "bot");
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    });
+  }
+
+  document.querySelectorAll(".chat-widget").forEach(setup);
 })();

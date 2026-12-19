@@ -128,7 +128,7 @@
             <h3>Maintenance request chatbot</h3>
             <p>A bot that takes resident maintenance requests, validates the details and opens a ticket. It's a small-scale version of the conversational AI I implement for enterprise customers.</p>
             <ul class="chips"><li>Amazon Lex V2</li><li>Lambda</li><li>DynamoDB</li><li>Terraform</li></ul>
-            <a class="btn primary try-live" href="#" data-open-chat>Try it live <span aria-hidden="true">💬</span></a>
+            <a class="btn primary try-live" href="#" data-open-chat="lex">Try it live <span aria-hidden="true">💬</span></a>
           </div>
         </article>
 
@@ -240,10 +240,35 @@
     </section>
   </main>
 
-  <div id="chatbot" data-api="https://bl3ab6rvw5.execute-api.us-east-1.amazonaws.com/chat">
+  <!-- "Ask about Alvin" assistant (Amazon Bedrock) -->
+  <div class="chat-widget" id="ask-alvin" data-mode="ask" data-api=""
+       data-greeting="Hi! I'm Alvin's AI assistant, built on Amazon Bedrock. Ask me about his experience, AWS skills, certifications or projects.">
+    <section class="chat-panel" hidden aria-label="Ask about Alvin">
+      <header>
+        <div><strong>Ask about Alvin</strong><span>Amazon Bedrock · answers from his résumé</span></div>
+        <button class="chat-close" type="button" aria-label="Close chat">✕</button>
+      </header>
+      <div class="chat-log" aria-live="polite"></div>
+      <div class="suggest">
+        <button type="button" data-suggest>What AWS experience does he have?</button>
+        <button type="button" data-suggest>Why is he a good fit for a TAM role?</button>
+        <button type="button" data-suggest>What certifications does he hold?</button>
+      </div>
+      <form autocomplete="off">
+        <input type="text" maxlength="400" placeholder="Ask a question…" aria-label="Question">
+        <button type="submit">Send</button>
+      </form>
+      <p class="chat-note">AI answers can be imperfect. For anything important, reach Alvin on LinkedIn.</p>
+    </section>
+    <button class="chat-toggle" type="button" aria-label="Ask about Alvin">✨ <span>Ask about Alvin</span></button>
+  </div>
+
+  <!-- Maintenance chatbot demo (Amazon Lex V2), opened from its project card -->
+  <div class="chat-widget" id="chatbot" data-mode="lex" data-api="https://bl3ab6rvw5.execute-api.us-east-1.amazonaws.com/chat"
+       data-greeting="Hi! I'm a demo maintenance assistant built on Amazon Lex. Try: &quot;my kitchen sink is leaking&quot; or &quot;check ticket 1001&quot;.">
     <section class="chat-panel" hidden aria-label="Maintenance chatbot demo">
       <header>
-        <div><strong>Maintenance assistant</strong><span>Amazon Lex V2 · live demo</span></div>
+        <div><strong>Maintenance assistant</strong><span>Amazon Lex V2 · project demo</span></div>
         <button class="chat-close" type="button" aria-label="Close chat">✕</button>
       </header>
       <div class="chat-log" aria-live="polite"></div>
@@ -253,7 +278,6 @@
       </form>
       <p class="chat-note">Demo only. Tickets auto-delete after 7 days. Please don't enter personal info.</p>
     </section>
-    <button class="chat-toggle" type="button" aria-label="Open chatbot demo">💬 <span>Try my chatbot</span></button>
   </div>
   <script src="/assets/chat.js" defer></script>
 
