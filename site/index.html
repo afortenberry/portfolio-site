@@ -85,15 +85,16 @@
           <div class="preview green">
             <div class="window">
               <div class="bar"><span>rekognition — labels</span><i></i></div>
-              <pre><span class="m">&gt;</span> upload mower-21in.jpg
-<span class="ok">✓</span> Lawn Mower   <span class="m">98.7%</span>
-<span class="ok">✓</span> Tool         <span class="m">96.2%</span>
+              <pre><span class="m">&gt;</span> aws s3 cp ryobi-mower.png
+<span class="ok">✓</span> Lawn Mower · Grass · Tool
+<span class="ok">✓</span> Lambda → Rekognition
 <span class="ok">✓</span> Saved to DynamoDB</pre>
             </div>
           </div>
           <div class="card-body">
             <div class="card-head">
-              <p class="label small">02 / AI · Serverless <em class="soon">Building</em></p>
+              <p class="label small">02 / AI · Serverless <em class="live">Live</em></p>
+              <a class="arrow" href="https://github.com/afortenberry/photo-auto-tagger" target="_blank" rel="noopener" aria-label="View code">↗</a>
             </div>
             <h3>Listing photo auto-tagger</h3>
             <p>Drop a product photo into S3 and get searchable labels automatically, for tagging resale inventory. S3 events trigger Lambda, which calls Rekognition and stores results in DynamoDB.</p>
